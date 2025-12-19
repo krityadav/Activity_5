@@ -1,0 +1,32 @@
+name: dockerloginDEVQA
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  LogintodockerhubDEV:
+    runs-on: ubuntu-latest
+    environment: Dev_test
+    steps:
+    - uses: actions/checkout@v5
+    - name: docker login
+      uses: docker/login-action@v3
+      with:
+       username: ${{secrets.DOCKERUSER}}
+       password: ${{secrets.DOCKERPASSWORD}}
+
+  LogintodockerhubQA:
+    runs-on: ubuntu-latest
+    environment: QA
+    steps:
+    - uses: actions/checkout@v5
+    - name: docker login
+      uses: docker/login-action@v3
+      with:
+       username: ${{secrets.DOCKERUSER}}
+       password: ${{secrets.DOCKERPASSWORD}}
